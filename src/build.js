@@ -82,7 +82,7 @@ function write(url, html) {
 function relativize(html, url) {
   const depth = url.split('/').filter(Boolean).length;
   const prefix = depth ? '../'.repeat(depth) : './';
-  return html.replace(/(href|src)="\/(?!\/)/g, `$1="${prefix}`);
+  return html.replace(/(href|src)="\/(?!\/)/g, `$1="${prefix}`).replace(/loading="lazy">/g, 'loading="lazy" decoding="async">');
 }
 
 const productUrl = (p) => `/product/${p.slug}/`;
@@ -94,7 +94,7 @@ function buyBox(p) {
 <p><a class="btn btn-amazon" href="/shop/" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a> ${mail('Email us about availability', { subject: p.name, cls: 'btn btn-alt' })}</p></div>`;
   }
   return `<div class="buy" data-buy="${p.slug}">
-  <p class="fallback">${mail('Email us to order', { subject: 'Order: ' + p.name, cls: 'btn' })}</p>
+  <p class="fallback">${mail('Email us to order', { subject: 'Order: ' + p.name, cls: 'btn btn-alt' })}</p>
 </div>`;
 }
 
@@ -140,9 +140,15 @@ const byPrice = [...products].sort((a, b) => b.price - a.price);
 // ---------- Home ----------
 write('/', layout({
   url: '/',
-  title: 'Lathe Tools UK | Sharpening Jigs for Woodturning Chisels',
-  description: 'Manufacturers of high quality sharpening jigs for woodturning & wood lathe tools, used by beginners & professionals alike.',
-  jsonld: { '@context': 'https://schema.org', '@type': 'Organization', name: 'Lathe Tools UK', url: SITE + '/', logo: SITE + '/wp-content/uploads/2023/10/Lathe-Tools-UK-4-1.png' },
+  title: 'Woodturning Sharpening Jigs UK | Gouge & Skew Jigs | Lathe Tools UK',
+  description: 'Manufacturers of high quality sharpening jigs for woodturning & wood lathe tools, used by beginners & professionals alike. Made in the UK, free UK mainland delivery.',
+  jsonld: [
+    { '@context': 'https://schema.org', '@type': 'OnlineStore', '@id': SITE + '/#org', name: 'Lathe Tools UK', url: SITE + '/', logo: SITE + '/wp-content/uploads/2023/10/Lathe-Tools-UK-4-1.png',
+      description: 'UK maker of steel sharpening jigs for woodturning gouges, skew chisels, scrapers and parting tools.', areaServed: 'GB',
+      sameAs: ['https://www.amazon.co.uk/s?me=AVGWKZRKKEZMF&marketplaceID=A1F83G8C2ARO7P'],
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', availableLanguage: 'English', url: SITE + '/contact-us/' } },
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Lathe Tools UK', url: SITE + '/', publisher: { '@id': SITE + '/#org' } },
+  ],
   body: `<section class="hero">
   <div>
     <h1>Sharpening jigs for woodturning chisels</h1>
@@ -258,15 +264,16 @@ redirect('/product-category/grinding-wheels/');
 // ---------- About ----------
 write('/about-us/', layout({
   url: '/about-us/',
-  title: 'About us - Lathe Tools Uk',
-  description: 'Lathe Tools UK is a small UK company making affordable steel sharpening jigs for woodturners.',
+  title: 'About Lathe Tools UK | UK-Made Woodturning Sharpening Jigs',
+  description: 'Lathe Tools UK is a small British company making affordable steel sharpening jigs for woodturners, designed by a retired engineer. Free UK mainland delivery.',
+  jsonld: breadcrumbs([['Home', '/'], ['About us', '/about-us/']]),
   body: `<div class="prose">
 <h1>About us</h1>
 <p>Lathe Tools UK is a small UK company selling sharpening tools for woodturners at an affordable price.</p>
 <p>Our sharpening jigs were designed by a retired engineer who is also a keen woodturner. They are made from high quality steel and will give you the Ellsworth (fingernail) grind on your bowl gouges, and sharp edges on all your other woodturning tools.</p>
 <p>We have sold thousands of jigs and have had great feedback from our customers.</p>
 <h2>Where to buy</h2>
-<p>You can buy our products through our Amazon and eBay stores. Links are on each <a href="/shop/">product page</a>.</p>
+<p>You can buy our products through our Amazon store. See them all in our <a href="/shop/">shop</a>.</p>
 <p class="stores" data-stores></p>
 <h2>Free UK mainland delivery</h2>
 <p>Delivery is free to UK mainland addresses. Remote areas and other countries may take longer.</p>
@@ -277,13 +284,14 @@ write('/about-us/', layout({
 // ---------- Contact ----------
 write('/contact-us/', layout({
   url: '/contact-us/',
-  title: 'Contact Us - Lathe Tools Uk',
-  description: 'Get in touch with Lathe Tools UK about our woodturning sharpening jigs.',
+  title: 'Contact Lathe Tools UK | Questions About Our Sharpening Jigs',
+  description: 'Email Lathe Tools UK with questions about our woodturning sharpening jigs, fitting them to your bench grinder, or an order.',
+  jsonld: [breadcrumbs([['Home', '/'], ['Contact us', '/contact-us/']]), { '@context': 'https://schema.org', '@type': 'ContactPage', url: SITE + '/contact-us/', mainEntity: { '@id': SITE + '/#org' } }],
   body: `<div class="prose">
-<h1>Contact Us</h1>
-<p>Questions about our jigs, fitting them to your grinder, or an order? We're happy to help.</p>
-<p class="contact-email">${mail('Email {email}', { cls: 'btn' })}</p>
-<p>If you bought through Amazon or eBay you can also message us there.</p>
+<h1>Contact us</h1>
+<p>Questions about our jigs, fitting them to your grinder, or an order? Send us an email and we'll get back to you.</p>
+<p class="contact-email">${mail('Email {email}', { subject: 'Enquiry from lathetoolsuk.com', cls: 'btn' })}</p>
+<p>If you bought through Amazon you can also message us there.</p>
 </div>`,
 }));
 
