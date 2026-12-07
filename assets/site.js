@@ -15,14 +15,18 @@
   // Buy buttons on product pages
   document.querySelectorAll('[data-buy]').forEach(function (box) {
     var l = links[box.getAttribute('data-buy')] || {};
-    if (!l.amazon && !l.ebay) return; // keep the "Email us to order" fallback
+    var amazon = l.amazon || stores.amazonStore;
+    if (!amazon && !l.ebay) return; // keep the "Email us to order" fallback
     var row = document.createElement('p');
     row.className = 'buy-row';
-    if (l.amazon) row.appendChild(btn(l.amazon, 'Buy on Amazon', 'btn-amazon'));
+    if (amazon) row.appendChild(btn(amazon, 'Buy on Amazon', 'btn-amazon'));
     if (l.ebay) row.appendChild(btn(l.ebay, 'Buy on eBay', 'btn-ebay'));
     box.innerHTML = '';
     box.appendChild(row);
   });
+
+  // "Buy on Amazon" buttons that go to the Amazon store
+  if (stores.amazonStore) document.querySelectorAll('[data-amazon-store]').forEach(function (a) { a.href = stores.amazonStore; });
 
   // Store links in footer / about page
   document.querySelectorAll('[data-stores]').forEach(function (el) {
