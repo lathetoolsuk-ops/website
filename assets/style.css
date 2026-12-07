@@ -15,7 +15,9 @@ main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 h1, h2, h3 { line-height: 1.25; }
 
 .topbar { background: var(--ink); color: #fff; text-align: center; font-size: .85rem; padding: .35rem; }
-.site-header { max-width: 1100px; margin: 0 auto; padding: .75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.site-header { max-width: 1100px; margin: 0 auto; padding: .75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.site-header .nav { margin-left: auto; }
+.header-amazon { margin: 0; white-space: nowrap; }
 .logo img { max-height: 70px; width: auto; }
 .nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 .nav a { text-decoration: none; font-weight: 600; color: var(--ink); }
@@ -55,6 +57,7 @@ h1, h2, h3 { line-height: 1.25; }
 .stock.out { color: #b3261e; font-weight: 600; font-size: .9rem; }
 
 .product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+.product > * { min-width: 0; }
 .gallery .main { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
 .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: .5rem; margin-top: .5rem; }
 .thumbs img { aspect-ratio: 1; object-fit: cover; cursor: pointer; border-radius: 4px; border: 1px solid var(--line); }
@@ -69,7 +72,28 @@ h1, h2, h3 { line-height: 1.25; }
 .site-footer a { color: #ffd9a8; }
 
 @media (max-width: 760px) {
+  body { font-size: 16px; }
+  main { padding-top: 1rem; }
+  .site-header { gap: .6rem; }
+  .logo img { max-height: 48px; }
+  .header-amazon { margin-left: auto; padding: .55rem .9rem; font-size: .95rem; }
+  .site-header .nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+  .nav a { padding: .35rem 0; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+  .card { padding: .6rem; }
+  .card h3 { font-size: .95rem; }
+  .card-btns .btn { width: 100%; text-align: center; }
+  .buy-row .btn, .buy .btn { display: block; text-align: center; margin: 0 0 .5rem; }
+  .price.big { font-size: 1.5rem; }
+  .thumbs { display: flex; overflow-x: auto; gap: .4rem; }
+  .thumbs img { width: 64px; flex: 0 0 64px; }
+  .specs { width: 100%; }
+  .site-footer .btn { margin: .25rem; }
   .hero, .product { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr; }
   .hero h1 { font-size: 1.8rem; }
+}
+@media (max-width: 380px) {
+  .grid { grid-template-columns: 1fr; }
+  .logo img { max-height: 40px; }
 }
