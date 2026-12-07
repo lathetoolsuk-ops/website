@@ -29,7 +29,7 @@ module.exports = [
     title: 'Gouge Sharpening Jig & Bench Grinder Tool Rest Package | Lathe Tools UK',
     category: { slug: 'gouge-jigs-tool-rest-package', name: 'Gouge jigs & tool rest package' },
     name: 'Gouge chisel sharpening jigs & bench grinder tool rest package',
-    price: '86.99',
+    price: '88.99',
     sku: '005',
     inStock: true,
     short: 'Our gouge chisel sharpening jig and bench grinder tool rest together, at a lower price thanks to combined shipping.',
