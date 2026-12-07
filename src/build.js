@@ -65,7 +65,15 @@ ${body}
 function write(url, html) {
   const dir = path.join(ROOT, url);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), html);
+  fs.writeFileSync(path.join(dir, 'index.html'), relativize(html, url));
+}
+
+// Turn root links (/shop/, /assets/...) into relative ones so the site works
+// both at the domain root and under a subpath such as username.github.io/website/.
+function relativize(html, url) {
+  const depth = url.split('/').filter(Boolean).length;
+  const prefix = depth ? '../'.repeat(depth) : './';
+  return html.replace(/(href|src)="\/(?!\/)/g, `$1="${prefix}`);
 }
 
 const productUrl = (p) => `/product/${p.slug}/`;
