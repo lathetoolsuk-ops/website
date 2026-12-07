@@ -82,7 +82,7 @@ const catUrl = (p) => `/product-category/${p.category.slug}/`;
 function buyBox(p) {
   if (!p.inStock) {
     return `<div class="buy"><p class="stock out">Currently out of stock</p>
-<p>${mail('Email us about availability', { subject: p.name, cls: 'btn btn-alt' })}</p></div>`;
+<p><a class="btn btn-amazon" href="/shop/" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a> ${mail('Email us about availability', { subject: p.name, cls: 'btn btn-alt' })}</p></div>`;
   }
   return `<div class="buy" data-buy="${p.slug}">
   <p class="fallback">${mail('Email us to order', { subject: 'Order: ' + p.name, cls: 'btn' })}</p>
@@ -95,7 +95,7 @@ function card(p) {
   <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
   ${p.rating ? `<p class="rating">★★★★★ <span>${p.rating.value} (${p.rating.count})</span></p>` : ''}
   <p class="price">£${p.price}${p.inStock ? '' : ' <span class="stock out">Out of stock</span>'}</p>
-  <a class="btn btn-small" href="${productUrl(p)}">View details</a>
+  <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a><a class="btn btn-small btn-amazon" href="${productUrl(p)}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a></p>
 </article>`;
 }
 
@@ -139,7 +139,7 @@ write('/shop/', layout({
   description: 'Sharpening jigs, bench grinder tool rests and CBN grinding wheels for woodturners. Buy on Amazon or eBay.',
   body: `<nav class="crumbs"><a href="/">Home</a> / Shop</nav>
 <h1>Shop</h1>
-<p>Our jigs are sold through Amazon and eBay. Choose a product to see details and buying links.</p>
+<p>Our jigs are sold through our Amazon store. Choose a product for details, or buy straight from Amazon.</p>
 ${grid(byPrice)}`,
 }));
 

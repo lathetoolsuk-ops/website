@@ -26,7 +26,12 @@
   });
 
   // "Buy on Amazon" buttons that go to the Amazon store
-  if (stores.amazonStore) document.querySelectorAll('[data-amazon-store]').forEach(function (a) { a.href = stores.amazonStore; });
+  // (or to the product's own Amazon listing, if one is set in links.js)
+  document.querySelectorAll('[data-amazon-store]').forEach(function (a) {
+    var own = (links[a.getAttribute('data-amazon-store')] || {}).amazon;
+    var url = own || stores.amazonStore;
+    if (url) a.href = url; else a.remove();
+  });
 
   // Store links in footer / about page
   document.querySelectorAll('[data-stores]').forEach(function (el) {
