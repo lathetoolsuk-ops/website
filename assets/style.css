@@ -90,7 +90,28 @@ h1, h2, h3 { line-height: 1.25; }
 .gallery-text .card-btns { margin-top: auto; padding-top: .5rem; }
 
 
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.write-review { max-width: 640px; margin: 2.5rem 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.5rem 1.5rem; }
+.write-review h2 { margin-top: 0; }
+.review-form { display: grid; gap: .4rem; }
+.review-form label { font-weight: 600; margin-top: .6rem; }
+.review-form input[type=text], .review-form textarea { font: inherit; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; width: 100%; }
+.review-form input:focus, .review-form textarea:focus { outline: 2px solid var(--wood); border-color: var(--wood); }
+.review-form button { justify-self: start; margin-top: 1rem; border: 0; cursor: pointer; font-size: 1rem; }
+.review-form button:disabled { opacity: .6; }
+.star-input { border: 0; padding: 0; margin: .6rem 0 0; }
+.stars-row { display: flex; flex-direction: row-reverse; justify-content: flex-end; }
+.star-input legend { font-weight: 600; padding: 0; margin-bottom: .2rem; }
+.star-input input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.star-input label { font-size: 2.2rem; line-height: 1; color: #d8d0c6; cursor: pointer; margin: 0; padding: 0 .1rem; font-weight: normal; }
+.star-input input:checked ~ label, .star-input label:hover, .star-input label:hover ~ label { color: #d49a00; }
+.star-input input:focus-visible + label { outline: 2px solid var(--wood); }
+.form-thanks { background: #eef7ee; border: 1px solid #b9dcb9; border-radius: 8px; padding: .3rem 1.2rem; }
+.form-error { color: #b3261e; }
+
 @media (max-width: 760px) {
+  .write-review { padding: 1rem; }
+  .review-form button { justify-self: stretch; }
   .gallery-grid { grid-template-columns: 1fr; gap: 1rem; }
   .review-list { grid-template-columns: 1fr; }
   body { font-size: 16px; }
