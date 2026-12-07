@@ -48,6 +48,33 @@
     if (email) a.textContent = a.getAttribute('data-label').replace('{email}', email);
   });
 
+  // "Write a review" form. Sends to Formspree when REVIEW_FORM_ID is set in
+  // links.js; until then it opens an email with the review filled in.
+  document.querySelectorAll('[data-review-form]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = new FormData(form);
+      if (data.get('_gotcha')) return; // spam bot
+      var thanks = form.parentNode.querySelector('.form-thanks');
+      var error = form.querySelector('.form-error');
+      var done = function () { form.hidden = true; thanks.hidden = false; thanks.scrollIntoView({ block: 'center' }); };
+      var id = window.REVIEW_FORM_ID;
+      if (!id) {
+        var body = 'Product: ' + data.get('product') + '\nName: ' + data.get('name') +
+          '\nRating: ' + data.get('rating') + ' stars\n\n' + data.get('review');
+        location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(data.get('_subject')) + '&body=' + encodeURIComponent(body);
+        done();
+        return;
+      }
+      var button = form.querySelector('button');
+      button.disabled = true;
+      error.hidden = true;
+      fetch('https://formspree.io/f/' + id, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw r; done(); })
+        .catch(function () { error.hidden = false; button.disabled = false; });
+    });
+  });
+
   // Product photo gallery
   var main = document.querySelector('.gallery .main');
   document.querySelectorAll('.gallery .thumbs img').forEach(function (t) {

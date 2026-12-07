@@ -229,6 +229,26 @@ ${(reviews[p.slug] || []).length ? `<section class="reviews">
   <div class="review-list">${reviews[p.slug].map((r) => reviewHtml(r)).join('\n')}</div>
   <p class="small">Reviews from customers who bought directly from our old website. See more reviews on <a href="/shop/" data-amazon-store target="_blank" rel="noopener">our Amazon store</a>.</p>
 </section>` : ''}
+<section class="write-review" id="write-review">
+  <h2>Write a review</h2>
+  <p>Bought this from us? We'd love to hear how you got on. Reviews are checked before they appear on the site.</p>
+  <form class="review-form" data-review-form>
+    <input type="hidden" name="product" value="${esc(p.name)}">
+    <input type="hidden" name="_subject" value="New review: ${esc(p.name)}">
+    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="rv-name">Your name</label>
+    <input id="rv-name" type="text" name="name" required maxlength="60" autocomplete="name">
+    <fieldset class="star-input">
+      <legend>Your rating</legend>
+      <div class="stars-row">${[5, 4, 3, 2, 1].map((n) => `<input type="radio" id="rv-star${n}" name="rating" value="${n}"${n === 5 ? ' required' : ''}><label for="rv-star${n}" title="${n} star${n > 1 ? 's' : ''}">★</label>`).join('')}</div>
+    </fieldset>
+    <label for="rv-text">Your review</label>
+    <textarea id="rv-text" name="review" rows="5" required maxlength="2000"></textarea>
+    <button class="btn" type="submit">Send review</button>
+    <p class="form-error" hidden>Sorry, your review couldn't be sent. Please try again in a moment.</p>
+  </form>
+  <div class="form-thanks" hidden><h3>Thank you for your review!</h3><p>We'll publish it on this page after checking it.</p></div>
+</section>
 <section>
   <h2>Related products</h2>
   ${grid(products.filter((o) => o !== p).slice(0, 3))}
