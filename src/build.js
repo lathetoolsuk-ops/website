@@ -46,6 +46,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
     <a href="/about-us/">About us</a>
     <a href="/contact-us/">Contact us</a>
   </nav>
+  <a class="btn btn-amazon header-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a>
 </header>
 <main>
 ${body}
