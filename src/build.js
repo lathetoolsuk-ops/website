@@ -245,7 +245,7 @@ ${(reviews[p.slug] || []).length ? `<section class="reviews">
     <label for="rv-text">Your review</label>
     <textarea id="rv-text" name="review" rows="5" required maxlength="2000"></textarea>
     <button class="btn" type="submit">Send review</button>
-    <p class="form-error" hidden>Sorry, your review couldn't be sent. Please try again in a moment.</p>
+    <p class="form-error" role="alert" hidden>Sorry, your review couldn't be sent just now. Please try again in a moment, or ${mail('email it to us', { subject: 'Review: ' + p.name })}.</p>
   </form>
   <div class="form-thanks" hidden><h3>Thank you for your review!</h3><p>We'll publish it on this page after checking it.</p></div>
 </section>

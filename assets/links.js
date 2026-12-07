@@ -11,7 +11,7 @@ window.CONTACT_EMAIL = 'lathetoolsuk@gmail.com';
 // Formspree form ID for the "Write a review" form (the letters after
 // formspree.io/f/ in your form's endpoint, e.g. 'xyzabcde').
 // While this is empty, sending a review opens the customer's email app instead.
-window.REVIEW_FORM_ID = '';
+window.REVIEW_FORM_ID = 'mbgyldrk';
 
 window.STORE_LINKS = {
   amazonStore: 'https://www.amazon.co.uk/s?me=AVGWKZRKKEZMF&marketplaceID=A1F83G8C2ARO7P',
