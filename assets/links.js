@@ -40,8 +40,4 @@ window.BUY_LINKS = {
     amazon: '', // TODO
     ebay: '',   // TODO
   },
-  'cbn-grinding-wheel-6-x-1-5-wide-1-2-arbor-180-grit': {
-    amazon: '', // TODO (currently out of stock)
-    ebay: '',   // TODO
-  },
 };

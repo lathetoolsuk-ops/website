@@ -6,25 +6,8 @@ const U = '/wp-content/uploads/';
 
 module.exports = [
   {
-    slug: 'cbn-grinding-wheel-6-x-1-5-wide-1-2-arbor-180-grit',
-    category: { slug: 'grinding-wheels', name: 'Grinding Wheels' },
-    name: 'CBN grinding wheel 6" x 1.5" wide, 1/2" arbor, 180 grit',
-    price: '129.99',
-    sku: '7',
-    inStock: false,
-    short: 'A 150mm x 40mm CBN grinding wheel with a 1/2" arbor and 180 grit.',
-    meta: 'CBN grinding wheel 6" x 1.5" wide, 180 grit. Sharpen woodturning tools and chisels quickly, coolly and safely, at home or in the workshop.',
-    description: [
-      'Our own-brand 6" x 1.5" CBN bench grinding wheel, made for sharpening high-speed steel woodworking tools and woodturning chisels.',
-      'It fits 6" bench grinders that take a 38mm-wide wheel on a 1/2" arbor, and is rated up to 3600 RPM.',
-      'CBN runs cooler than a conventional wheel, so you won\'t blue the edge of your tools. The aluminium body helps carry heat away, the wheel lasts a very long time, and it never needs dressing to stay flat.',
-    ],
-    specs: [['Size', '150mm x 40mm (6" x 1.5")'], ['Arbor', '1/2"'], ['Grit', '180'], ['Max speed', '3600 RPM'], ['Weight', '1 kg']],
-    images: ['2023/04/wide-cbn-wheel.jpg', '2023/04/20230427_160408-scaled.jpg', '2023/04/20230427_160434-scaled.jpg', '2023/04/20230427_160440-scaled.jpg', '2023/04/20230427_160445-scaled.jpg', '2023/04/20230427_160506-scaled.jpg', '2023/04/20230427_160509-scaled.jpg', '2023/04/20230427_160515-scaled.jpg', '2023/04/20230427_160517-scaled.jpg', '2023/04/20230427_160537-scaled.jpg', '2023/04/wide-cbn-wheel-3.jpg'],
-    rating: { value: '5.00', count: 2 },
-  },
-  {
     slug: 'full-set-of-sharpening-jigs',
+    title: 'Woodturning Sharpening Jigs Full Set: Gouge, Skew & Tool Rest | Lathe Tools UK',
     category: { slug: 'full-set-of-sharpening-jigs', name: 'Full set of sharpening jigs' },
     name: 'Full set of sharpening jigs',
     price: '116.99',
@@ -43,6 +26,7 @@ module.exports = [
   },
   {
     slug: 'gouge-chisel-sharpening-jigs-bench-grinder-tool-rest-package',
+    title: 'Gouge Sharpening Jig & Bench Grinder Tool Rest Package | Lathe Tools UK',
     category: { slug: 'gouge-jigs-tool-rest-package', name: 'Gouge jigs & tool rest package' },
     name: 'Gouge chisel sharpening jigs & bench grinder tool rest package',
     price: '86.99',
@@ -82,6 +66,7 @@ module.exports = [
   },
   {
     slug: 'bench-grinder-tool-rest',
+    title: 'Bench Grinder Tool Rest for Chisels, Scrapers & Parting Tools | Lathe Tools UK',
     category: { slug: 'bench-grinder-tool-rest', name: 'Bench grinder tool rest' },
     name: 'Bench grinder tool rest',
     price: '43.99',
@@ -101,6 +86,7 @@ module.exports = [
   },
   {
     slug: 'skew-chisel-sharpening-jig-attachment',
+    title: 'Skew Chisel Sharpening Jig Attachment | Lathe Tools UK',
     category: { slug: 'skew-chisel-sharpening-jig-attachment', name: 'Skew chisel sharpening jig attachment' },
     name: 'Skew chisel sharpening jig (attachment)',
     price: '31.99',
@@ -118,6 +104,7 @@ module.exports = [
   },
   {
     slug: 'extra-base-clamp',
+    title: 'Extra Base Clamp for Bench Grinder Sharpening Jigs | Lathe Tools UK',
     category: { slug: 'extra-base-clamp', name: 'Extra base clamp' },
     name: 'Extra base clamp',
     price: '17.99',
