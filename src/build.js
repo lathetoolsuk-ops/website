@@ -10,6 +10,9 @@
 const fs = require('fs');
 const path = require('path');
 const products = require('./products');
+const reviews = require('./reviews');
+const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const reviewHtml = ([name, date, text], p) => `<blockquote class="review"><p class="stars">★★★★★</p><p>${esc(text)}</p><footer>${esc(name)} &middot; ${fmtDate(date)}${p ? ` &middot; <a href="${productUrl(p)}">${esc(p.name)}</a>` : ''}</footer></blockquote>`;
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://lathetoolsuk.com';
@@ -22,7 +25,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const mail = (label, { subject = '', cls = '' } = {}) =>
   `<a href="/contact-us/" data-email${subject ? ` data-subject="${esc(subject)}"` : ''}${cls ? ` class="${cls}"` : ''} data-label="${esc(label)}">${esc(label.replace('{email}', 'contact us'))}</a>`;
 
-function layout({ url, title, description, body, jsonld, noindex }) {
+function layout({ url, title, description, body, jsonld, noindex, image, ogType = 'website' }) {
+  const ogImage = SITE + (image || '/wp-content/uploads/2022/12/20230211_124118-Copy-1-scaled.jpg');
   return `<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -33,9 +37,13 @@ ${description ? `<meta name="description" content="${esc(description)}">\n` : ''
 ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<meta property="og:title" content="${esc(title)}">
 <meta property="og:url" content="${SITE}${url}">
 <meta property="og:site_name" content="Lathe Tools UK">
+<meta property="og:type" content="${ogType}">
+<meta property="og:locale" content="en_GB">
+${description ? `<meta property="og:description" content="${esc(description)}">\n` : ''}<meta property="og:image" content="${ogImage}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/wp-content/uploads/2022/12/cropped-favicon-270x270.png">
 <link rel="stylesheet" href="/assets/style.css">
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n` : ''}</head>
+${(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>\n`).join('')}</head>
 <body>
 <div class="topbar">Free UK mainland delivery</div>
 <header class="site-header">
@@ -94,9 +102,35 @@ function card(p) {
   return `<article class="card">
   <a href="${productUrl(p)}"><img src="${p.images[0]}" alt="${esc(p.name)}" loading="lazy"></a>
   <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
-  ${p.rating ? `<p class="rating">★★★★★ <span>${p.rating.value} (${p.rating.count})</span></p>` : ''}
+  ${(reviews[p.slug] || []).length ? `<p class="rating">★★★★★ <span>(${reviews[p.slug].length})</span></p>` : ''}
   <p class="price">£${p.price}${p.inStock ? '' : ' <span class="stock out">Out of stock</span>'}</p>
   <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a><a class="btn btn-small btn-amazon" href="${productUrl(p)}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a></p>
+</article>`;
+}
+
+function productSchema(p, offer) {
+  const r = reviews[p.slug] || [];
+  return {
+    '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.meta, sku: p.sku || undefined,
+    url: SITE + productUrl(p), brand: { '@type': 'Brand', name: 'Lathe Tools UK' }, image: p.images.map((i) => SITE + i), offers: offer,
+    ...(r.length ? {
+      aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', bestRating: '5', reviewCount: r.length },
+      review: r.map(([name, date, text]) => ({ '@type': 'Review', author: { '@type': 'Person', name }, datePublished: date, reviewBody: text, reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' } })),
+    } : {}),
+  };
+}
+const breadcrumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) });
+
+function galleryItem(p) {
+  return `<article class="gallery-item">
+  <a class="gallery-img" href="${productUrl(p)}"><img src="${p.images[0]}" alt="${esc(p.name)}" loading="lazy"></a>
+  <div class="gallery-text">
+    <h2><a href="${productUrl(p)}">${esc(p.name)}</a></h2>
+    ${(reviews[p.slug] || []).length ? `<p class="rating">★★★★★ <span>${reviews[p.slug].length} review${reviews[p.slug].length > 1 ? 's' : ''}</span></p>` : ''}
+    <p>${esc(p.short)}</p>
+    <p class="price">£${p.price}</p>
+    <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a><a class="btn btn-small btn-amazon" href="${productUrl(p)}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a></p>
+  </div>
 </article>`;
 }
 
@@ -134,14 +168,24 @@ write('/', layout({
 }));
 
 // ---------- Shop ----------
+const SHOP_REVIEWS = [['gouge-chisel-sharpening-jig', 2], ['bench-grinder-tool-rest', 0], ['full-set-of-sharpening-jigs', 2], ['full-set-of-sharpening-jigs', 1], ['gouge-chisel-sharpening-jig', 4], ['bench-grinder-tool-rest', 6]];
 write('/shop/', layout({
   url: '/shop/',
-  title: 'Shop - Lathe Tools UK',
-  description: 'Sharpening jigs, bench grinder tool rests and CBN grinding wheels for woodturners. Buy on Amazon or eBay.',
+  title: 'Shop Woodturning Sharpening Jigs & Tool Rests | Lathe Tools UK',
+  description: 'UK-made sharpening jigs for woodturning gouges and skew chisels, plus bench grinder tool rests. Rated 5 stars by our customers. Buy on Amazon.',
+  jsonld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byPrice.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + productUrl(p), name: p.name })) },
   body: `<nav class="crumbs"><a href="/">Home</a> / Shop</nav>
 <h1>Shop</h1>
-<p>Our jigs are sold through our Amazon store. Choose a product for details, or buy straight from Amazon.</p>
-${grid(byPrice)}`,
+<p>Steel sharpening jigs for woodturners, designed and made in the UK. Choose a product for full details and photos, or buy straight from our Amazon store.</p>
+<div class="gallery-grid">
+${byPrice.map(galleryItem).join('\n')}
+</div>
+<section class="reviews">
+  <h2>What our customers say</h2>
+  <p class="rating">★★★★★ <span>Every review on our website is 5 stars</span></p>
+  <div class="review-list">${SHOP_REVIEWS.map(([slug, i]) => reviewHtml(reviews[slug][i], products.find((x) => x.slug === slug))).join('\n')}</div>
+  <p><a class="btn btn-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">See our products and reviews on Amazon</a></p>
+</section>`,
 }));
 
 // ---------- Products & categories ----------
@@ -151,16 +195,18 @@ for (const p of products) {
     url: productUrl(p),
     title: p.title || `${p.name} - Lathe Tools UK`,
     description: p.meta,
-    jsonld: { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.short, sku: p.sku || undefined, brand: { '@type': 'Brand', name: 'Lathe Tools UK' }, image: p.images.map((i) => SITE + i), offers: offer },
-    body: `<nav class="crumbs"><a href="/">Home</a> / <a href="${catUrl(p)}">${esc(p.category.name)}</a> / ${esc(p.name)}</nav>
+    image: p.images[0],
+    ogType: 'product',
+    jsonld: [productSchema(p, offer), breadcrumbs([['Home', '/'], ['Shop', '/shop/'], [p.name, productUrl(p)]])],
+    body: `<nav class="crumbs"><a href="/">Home</a> / <a href="/shop/">Shop</a> / ${esc(p.name)}</nav>
 <div class="product">
   <div class="gallery">
-    <img class="main" src="${p.images[0]}" alt="${esc(p.name)}">
-    ${p.images.length > 1 ? `<div class="thumbs">${p.images.map((i, n) => `<img src="${i}" alt="${esc(p.name)} photo ${n + 1}" loading="lazy">`).join('')}</div>` : ''}
+    <img class="main" src="${p.images[0]}" alt="${esc(p.name)} for woodturning lathe tools, by Lathe Tools UK" width="600" height="600">
+    ${p.images.length > 1 ? `<div class="thumbs">${p.images.map((i, n) => `<img src="${i}" alt="${esc(p.name)}, photo ${n + 1} of ${p.images.length}" loading="lazy">`).join('')}</div>` : ''}
   </div>
   <div class="details">
     <h1>${esc(p.name)}</h1>
-    ${p.rating ? `<p class="rating">★★★★★ <span>Rated ${p.rating.value} out of 5 by ${p.rating.count} customer${p.rating.count > 1 ? 's' : ''}</span></p>` : ''}
+    ${(reviews[p.slug] || []).length ? `<p class="rating">★★★★★ <span>Rated 5 out of 5 by ${reviews[p.slug].length} customer${reviews[p.slug].length > 1 ? 's' : ''}</span></p>` : ''}
     <p class="price big">£${p.price}</p>
     <p class="lead">${esc(p.short)}</p>
     ${buyBox(p)}
@@ -172,6 +218,11 @@ for (const p of products) {
   ${p.description.map((d) => `<p>${esc(d)}</p>`).join('\n  ')}
   ${p.specs.length ? `<h2>Specifications</h2>\n  <table class="specs">${p.specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>` : ''}
 </section>
+${(reviews[p.slug] || []).length ? `<section class="reviews">
+  <h2>Customer reviews (${reviews[p.slug].length})</h2>
+  <div class="review-list">${reviews[p.slug].map((r) => reviewHtml(r)).join('\n')}</div>
+  <p class="small">Reviews from customers who bought directly from our old website. See more reviews on <a href="/shop/" data-amazon-store target="_blank" rel="noopener">our Amazon store</a>.</p>
+</section>` : ''}
 <section>
   <h2>Related products</h2>
   ${grid(products.filter((o) => o !== p).slice(0, 3))}
@@ -187,6 +238,22 @@ for (const p of products) {
 ${grid([p])}`,
   }));
 }
+
+// ---------- Removed products: redirect old URLs to the shop ----------
+const redirect = (url) => {
+  const dir = path.join(ROOT, url);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), relativize(`<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Moved - Lathe Tools UK</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${SITE}/shop/">
+<meta http-equiv="refresh" content="0; url=/shop/">
+</head><body><p>This product is no longer available. <a href="/shop/">See our shop</a>.</p>
+<script>location.replace(document.querySelector('a').href)</script></body></html>
+`, url).replace('url=/shop/', 'url=' + '../'.repeat(url.split('/').filter(Boolean).length) + 'shop/'));
+};
+redirect('/product/cbn-grinding-wheel-6-x-1-5-wide-1-2-arbor-180-grit/');
+redirect('/product-category/grinding-wheels/');
 
 // ---------- About ----------
 write('/about-us/', layout({
