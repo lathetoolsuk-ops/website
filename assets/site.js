@@ -21,8 +21,7 @@
     row.className = 'buy-row';
     if (amazon) row.appendChild(btn(amazon, 'Buy on Amazon', 'btn-amazon'));
     if (l.ebay) row.appendChild(btn(l.ebay, 'Buy on eBay', 'btn-ebay'));
-    box.innerHTML = '';
-    box.appendChild(row);
+    box.insertBefore(row, box.firstChild); // "Email us to order" stays underneath
   });
 
   // "Buy on Amazon" buttons that go to the Amazon store

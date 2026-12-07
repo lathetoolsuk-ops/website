@@ -6,7 +6,7 @@
 // ============================================================
 
 // Your contact email, shown in the footer, contact page and "Email us" buttons.
-window.CONTACT_EMAIL = ''; // TODO: e.g. 'name@example.com'
+window.CONTACT_EMAIL = 'lathetoolsuk@gmail.com';
 
 window.STORE_LINKS = {
   amazonStore: 'https://www.amazon.co.uk/s?me=AVGWKZRKKEZMF&marketplaceID=A1F83G8C2ARO7P',
