@@ -54,7 +54,7 @@ ${(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((j) => `<script 
     <a href="/about-us/">About us</a>
     <a href="/contact-us/">Contact us</a>
   </nav>
-  <a class="btn btn-amazon header-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a>
+  <div class="header-buy"><a class="btn btn-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="/shop/" data-ebay-store target="_blank" rel="noopener">Buy on eBay</a></div>
 </header>
 <main>
 ${body}
@@ -91,7 +91,7 @@ const catUrl = (p) => `/product-category/${p.category.slug}/`;
 function buyBox(p) {
   if (!p.inStock) {
     return `<div class="buy"><p class="stock out">Currently out of stock</p>
-<p><a class="btn btn-amazon" href="/shop/" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a> ${mail('Email us about availability', { subject: p.name, cls: 'btn btn-alt' })}</p></div>`;
+<p><a class="btn btn-amazon" href="/shop/" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="/shop/" data-ebay-store="${p.slug}" target="_blank" rel="noopener">Buy on eBay</a> ${mail('Email us about availability', { subject: p.name, cls: 'btn btn-alt' })}</p></div>`;
   }
   return `<div class="buy" data-buy="${p.slug}">
   <p class="fallback">${mail('Email us to order', { subject: 'Order: ' + p.name, cls: 'btn btn-alt' })}</p>
@@ -104,7 +104,7 @@ function card(p) {
   <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
   ${(reviews[p.slug] || []).length ? `<p class="rating">★★★★★ <span>(${reviews[p.slug].length})</span></p>` : ''}
   <p class="price">£${p.price}${p.inStock ? '' : ' <span class="stock out">Out of stock</span>'}</p>
-  <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a><a class="btn btn-small btn-amazon" href="${productUrl(p)}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a></p>
+  <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a><a class="btn btn-small btn-amazon" href="${productUrl(p)}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-small btn-ebay" href="${productUrl(p)}" data-ebay-store="${p.slug}" target="_blank" rel="noopener">Buy on eBay</a></p>
 </article>`;
 }
 
@@ -129,7 +129,7 @@ function galleryItem(p) {
     ${(reviews[p.slug] || []).length ? `<p class="rating">★★★★★ <span>${reviews[p.slug].length} review${reviews[p.slug].length > 1 ? 's' : ''}</span></p>` : ''}
     <p>${esc(p.short)}</p>
     <p class="price">£${p.price}</p>
-    <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a><a class="btn btn-small btn-amazon" href="${productUrl(p)}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a></p>
+    <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a><a class="btn btn-small btn-amazon" href="${productUrl(p)}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-small btn-ebay" href="${productUrl(p)}" data-ebay-store="${p.slug}" target="_blank" rel="noopener">Buy on eBay</a></p>
   </div>
 </article>`;
 }
@@ -153,7 +153,7 @@ write('/', layout({
   <div>
     <h1>Sharpening jigs for woodturning chisels</h1>
     <p>Designed by a retired engineer and woodturner, made in the UK from steel, and used by beginners and professionals alike.</p>
-    <p><a class="btn btn-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a></p>
+    <p><a class="btn btn-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="/shop/" data-ebay-store target="_blank" rel="noopener">Buy on eBay</a></p>
   </div>
   <img src="/wp-content/uploads/2022/12/20230211_124118-Copy-1-scaled.jpg" alt="Gouge sharpening jig on a bench grinder">
 </section>
@@ -190,7 +190,7 @@ ${byPrice.map(galleryItem).join('\n')}
   <h2>What our customers say</h2>
   <p class="rating">★★★★★ <span>Every review on our website is 5 stars</span></p>
   <div class="review-list">${SHOP_REVIEWS.map(([slug, i]) => reviewHtml(reviews[slug][i], products.find((x) => x.slug === slug))).join('\n')}</div>
-  <p><a class="btn btn-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">See our products and reviews on Amazon</a></p>
+  <p><a class="btn btn-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">See our products and reviews on Amazon</a><a class="btn btn-ebay" href="/shop/" data-ebay-store target="_blank" rel="noopener">See our products on eBay</a></p>
 </section>`,
 }));
 
@@ -323,7 +323,7 @@ const moved = (url, title) => write(url, layout({
   body: `<div class="prose">
 <h1>${title}</h1>
 <p>We no longer take orders on this website. Our sharpening jigs are now sold through Amazon and eBay, with the same free UK mainland delivery.</p>
-<p><a class="btn btn-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a></p>
+<p><a class="btn btn-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="/shop/" data-ebay-store target="_blank" rel="noopener">Buy on eBay</a></p>
 <p>If you have a question about a previous order, email ${mail('{email}')}.</p>
 </div>`,
 }));

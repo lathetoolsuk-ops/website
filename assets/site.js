@@ -16,11 +16,12 @@
   document.querySelectorAll('[data-buy]').forEach(function (box) {
     var l = links[box.getAttribute('data-buy')] || {};
     var amazon = l.amazon || stores.amazonStore;
-    if (!amazon && !l.ebay) return; // keep the "Email us to order" fallback
+    var ebay = l.ebay || stores.ebayStore;
+    if (!amazon && !ebay) return; // keep the "Email us to order" fallback
     var row = document.createElement('p');
     row.className = 'buy-row';
     if (amazon) row.appendChild(btn(amazon, 'Buy on Amazon', 'btn-amazon'));
-    if (l.ebay) row.appendChild(btn(l.ebay, 'Buy on eBay', 'btn-ebay'));
+    if (ebay) row.appendChild(btn(ebay, 'Buy on eBay', 'btn-ebay'));
     box.insertBefore(row, box.firstChild); // "Email us to order" stays underneath
   });
 
@@ -29,6 +30,13 @@
   document.querySelectorAll('[data-amazon-store]').forEach(function (a) {
     var own = (links[a.getAttribute('data-amazon-store')] || {}).amazon;
     var url = own || stores.amazonStore;
+    if (url) a.href = url; else a.remove();
+  });
+
+  // "Buy on eBay" buttons: the product's own eBay listing if set, else the eBay shop
+  document.querySelectorAll('[data-ebay-store]').forEach(function (a) {
+    var own = (links[a.getAttribute('data-ebay-store')] || {}).ebay;
+    var url = own || stores.ebayStore;
     if (url) a.href = url; else a.remove();
   });
 
