@@ -83,6 +83,97 @@
     });
   });
 
+  // ---------- Cookie banner + Google Analytics ----------
+  // GA only loads after the visitor clicks Accept. The choice is remembered
+  // in this browser; "Cookie settings" in the footer shows the banner again.
+  var GA_ID = window.GA_MEASUREMENT_ID;
+  var CONSENT_KEY = 'ltuk-cookie-consent';
+  var gaLoaded = false;
+  function getConsent() { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
+  function setConsent(v) { try { localStorage.setItem(CONSENT_KEY, v); } catch (e) {} }
+
+  function loadGA() {
+    if (gaLoaded || !GA_ID) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { anonymize_ip: true });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    document.head.appendChild(s);
+  }
+
+  function clearGACookies() {
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (name.indexOf('_ga') !== 0) return;
+      var host = location.hostname.replace(/^www\./, '');
+      ['', '; domain=' + host, '; domain=.' + host, '; domain=' + location.hostname].forEach(function (d) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      });
+    });
+  }
+
+  var banner;
+  function showBanner() {
+    if (!GA_ID) return;
+    if (banner) { banner.hidden = false; return; }
+    banner = document.createElement('div');
+    banner.className = 'cookie-banner';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', 'Cookie choice');
+    banner.innerHTML = '<p>We use Google Analytics cookies to see how many people visit and which products they look at. ' +
+      'Nothing is used for advertising. Is that OK?</p>' +
+      '<p class="cookie-btns"><button type="button" class="btn btn-small" data-consent="accepted">Accept</button>' +
+      '<button type="button" class="btn btn-small btn-alt" data-consent="declined">Decline</button></p>';
+    banner.addEventListener('click', function (e) {
+      var choice = e.target.getAttribute && e.target.getAttribute('data-consent');
+      if (!choice) return;
+      var was = getConsent();
+      setConsent(choice);
+      banner.hidden = true;
+      if (choice === 'accepted') loadGA();
+      else if (was === 'accepted') { clearGACookies(); location.reload(); } // stop GA already running on this page
+    });
+    document.body.appendChild(banner);
+  }
+
+  var consent = getConsent();
+  if (consent === 'accepted') loadGA();
+  else if (consent !== 'declined') showBanner();
+  document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+    if (!GA_ID) { b.hidden = true; return; }
+    b.addEventListener('click', function (e) { e.preventDefault(); showBanner(); });
+  });
+
+  // ---------- Track "Buy on Amazon" / "Buy on eBay" clicks ----------
+  // Sent to GA as the event "buy_click" (only when the visitor accepted cookies).
+  function buttonLocation(a) {
+    if (a.closest('.site-header')) return 'header';
+    if (a.closest('.site-footer')) return 'footer';
+    if (a.closest('.buy')) return 'product_buy_box';
+    if (a.closest('.card, .card-btns')) return 'product_card';
+    return 'page_body';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.btn-amazon, a.btn-ebay');
+    if (!a || !gaLoaded || !window.gtag) return;
+    var box = a.closest('[data-buy]');
+    var product = a.getAttribute('data-amazon-store') || a.getAttribute('data-ebay-store') ||
+      (box && box.getAttribute('data-buy')) || '';
+    var h1 = document.querySelector('.product h1, main h1');
+    window.gtag('event', 'buy_click', {
+      marketplace: a.classList.contains('btn-ebay') ? 'ebay' : 'amazon',
+      product: product || 'store',
+      page_title_short: h1 ? h1.textContent.trim().slice(0, 100) : document.title,
+      button_location: buttonLocation(a),
+      link_url: a.href,
+      transport_type: 'beacon',
+    });
+  }, true);
+
   // Product photo gallery
   var main = document.querySelector('.gallery .main');
   document.querySelectorAll('.gallery .thumbs img').forEach(function (t) {

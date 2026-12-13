@@ -13,6 +13,10 @@ window.CONTACT_EMAIL = 'lathetoolsuk@gmail.com';
 // While this is empty, sending a review opens the customer's email app instead.
 window.REVIEW_FORM_ID = 'mbgyldrk';
 
+// Google Analytics 4 Measurement ID. It only loads after a visitor clicks
+// "Accept" on the cookie banner. Leave empty ('') to turn analytics off.
+window.GA_MEASUREMENT_ID = 'G-67254E7Y3J';
+
 window.STORE_LINKS = {
   amazonStore: 'https://www.amazon.co.uk/s?me=AVGWKZRKKEZMF&marketplaceID=A1F83G8C2ARO7P',
   ebayStore: 'https://www.ebay.co.uk/sch/i.html?item=224395737369&rt=nc&_trksid=p4429486.m3561.l170197&_ssn=lathetools-uk',
