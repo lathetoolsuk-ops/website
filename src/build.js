@@ -18,6 +18,21 @@ const ROOT = path.join(__dirname, '..');
 const SITE = 'https://lathetoolsuk.com';
 const TODAY = new Date().toISOString().slice(0, 10);
 
+// Store links from /assets/links.js, written straight into each button's href
+// so the buttons work even before (or without) the JavaScript loading.
+const STORES = (() => {
+  const w = {};
+  require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/links.js'), 'utf8'), { window: w });
+  return w.STORE_LINKS || {};
+})();
+const attr = (u) => String(u).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const AMAZON_HREF = attr(STORES.amazonStore || '/shop/');
+const EBAY_HREF = attr(STORES.ebayStore || '/shop/');
+
+// ?v=<hash> on CSS/JS so browsers fetch new copies after each change.
+const ver = (f) => require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
+const asset = (f) => `/${f}?v=${ver(f)}`;
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // A link that site.js turns into a mailto: link. Without JS it goes to the contact page.
@@ -42,7 +57,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<meta proper
 ${description ? `<meta property="og:description" content="${esc(description)}">\n` : ''}<meta property="og:image" content="${ogImage}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/wp-content/uploads/2022/12/cropped-favicon-270x270.png">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="${asset('assets/style.css')}">
 ${(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>\n`).join('')}</head>
 <body>
 <div class="topbar">Free UK mainland delivery</div>
@@ -54,7 +69,7 @@ ${(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((j) => `<script 
     <a href="/about-us/">About us</a>
     <a href="/contact-us/">Contact us</a>
   </nav>
-  <div class="header-buy"><a class="btn btn-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="/shop/" data-ebay-store target="_blank" rel="noopener">Buy on eBay</a></div>
+  <div class="header-buy"><a class="btn btn-amazon" href="${AMAZON_HREF}" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="${EBAY_HREF}" data-ebay-store target="_blank" rel="noopener">Buy on eBay</a></div>
 </header>
 <main>
 ${body}
@@ -65,8 +80,8 @@ ${body}
   <p>Email: ${mail('{email}')} &middot; Free UK mainland delivery</p>
   <p class="cookie-note">Cookies: we only use Google Analytics (visitor counts and which buttons are clicked), and only if you accept. No advertising cookies. <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button></p>
 </footer>
-<script src="/assets/links.js"></script>
-<script src="/assets/site.js"></script>
+<script src="${asset('assets/links.js')}"></script>
+<script src="${asset('assets/site.js')}"></script>
 </body>
 </html>
 `;
@@ -92,7 +107,7 @@ const catUrl = (p) => `/product-category/${p.category.slug}/`;
 function buyBox(p) {
   if (!p.inStock) {
     return `<div class="buy"><p class="stock out">Currently out of stock</p>
-<p><a class="btn btn-amazon" href="/shop/" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="/shop/" data-ebay-store="${p.slug}" target="_blank" rel="noopener">Buy on eBay</a> ${mail('Email us about availability', { subject: p.name, cls: 'btn btn-alt' })}</p></div>`;
+<p><a class="btn btn-amazon" href="${AMAZON_HREF}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="${EBAY_HREF}" data-ebay-store="${p.slug}" target="_blank" rel="noopener">Buy on eBay</a> ${mail('Email us about availability', { subject: p.name, cls: 'btn btn-alt' })}</p></div>`;
   }
   return `<div class="buy" data-buy="${p.slug}">
   <p class="fallback">${mail('Email us to order', { subject: 'Order: ' + p.name, cls: 'btn btn-alt' })}</p>
@@ -105,7 +120,7 @@ function card(p) {
   <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
   ${(reviews[p.slug] || []).length ? `<p class="rating">★★★★★ <span>(${reviews[p.slug].length})</span></p>` : ''}
   <p class="price">£${p.price}${p.inStock ? '' : ' <span class="stock out">Out of stock</span>'}</p>
-  <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a><a class="btn btn-small btn-amazon" href="${productUrl(p)}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-small btn-ebay" href="${productUrl(p)}" data-ebay-store="${p.slug}" target="_blank" rel="noopener">Buy on eBay</a></p>
+  <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a><a class="btn btn-small btn-amazon" href="${AMAZON_HREF}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-small btn-ebay" href="${EBAY_HREF}" data-ebay-store="${p.slug}" target="_blank" rel="noopener">Buy on eBay</a></p>
 </article>`;
 }
 
@@ -130,7 +145,7 @@ function galleryItem(p) {
     ${(reviews[p.slug] || []).length ? `<p class="rating">★★★★★ <span>${reviews[p.slug].length} review${reviews[p.slug].length > 1 ? 's' : ''}</span></p>` : ''}
     <p>${esc(p.short)}</p>
     <p class="price">£${p.price}</p>
-    <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a><a class="btn btn-small btn-amazon" href="${productUrl(p)}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-small btn-ebay" href="${productUrl(p)}" data-ebay-store="${p.slug}" target="_blank" rel="noopener">Buy on eBay</a></p>
+    <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a><a class="btn btn-small btn-amazon" href="${AMAZON_HREF}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-small btn-ebay" href="${EBAY_HREF}" data-ebay-store="${p.slug}" target="_blank" rel="noopener">Buy on eBay</a></p>
   </div>
 </article>`;
 }
@@ -154,7 +169,7 @@ write('/', layout({
   <div>
     <h1>Sharpening jigs for woodturning chisels</h1>
     <p>Designed by a retired engineer and woodturner, made in the UK from steel, and used by beginners and professionals alike.</p>
-    <p><a class="btn btn-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="/shop/" data-ebay-store target="_blank" rel="noopener">Buy on eBay</a></p>
+    <p><a class="btn btn-amazon" href="${AMAZON_HREF}" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="${EBAY_HREF}" data-ebay-store target="_blank" rel="noopener">Buy on eBay</a></p>
   </div>
   <img src="/wp-content/uploads/2022/12/20230211_124118-Copy-1-scaled.jpg" alt="Gouge sharpening jig on a bench grinder">
 </section>
@@ -191,7 +206,7 @@ ${byPrice.map(galleryItem).join('\n')}
   <h2>What our customers say</h2>
   <p class="rating">★★★★★ <span>Every review on our website is 5 stars</span></p>
   <div class="review-list">${SHOP_REVIEWS.map(([slug, i]) => reviewHtml(reviews[slug][i], products.find((x) => x.slug === slug))).join('\n')}</div>
-  <p><a class="btn btn-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">See our products and reviews on Amazon</a><a class="btn btn-ebay" href="/shop/" data-ebay-store target="_blank" rel="noopener">See our products on eBay</a></p>
+  <p><a class="btn btn-amazon" href="${AMAZON_HREF}" data-amazon-store target="_blank" rel="noopener">See our products and reviews on Amazon</a><a class="btn btn-ebay" href="${EBAY_HREF}" data-ebay-store target="_blank" rel="noopener">See our products on eBay</a></p>
 </section>`,
 }));
 
@@ -228,7 +243,7 @@ for (const p of products) {
 ${(reviews[p.slug] || []).length ? `<section class="reviews">
   <h2>Customer reviews (${reviews[p.slug].length})</h2>
   <div class="review-list">${reviews[p.slug].map((r) => reviewHtml(r)).join('\n')}</div>
-  <p class="small">Reviews from customers who bought directly from our old website. See more reviews on <a href="/shop/" data-amazon-store target="_blank" rel="noopener">our Amazon store</a>.</p>
+  <p class="small">Reviews from customers who bought directly from our old website. See more reviews on <a href="${AMAZON_HREF}" data-amazon-store target="_blank" rel="noopener">our Amazon store</a>.</p>
 </section>` : ''}
 <section class="write-review" id="write-review">
   <h2>Write a review</h2>
@@ -324,7 +339,7 @@ const moved = (url, title) => write(url, layout({
   body: `<div class="prose">
 <h1>${title}</h1>
 <p>We no longer take orders on this website. Our sharpening jigs are now sold through Amazon and eBay, with the same free UK mainland delivery.</p>
-<p><a class="btn btn-amazon" href="/shop/" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="/shop/" data-ebay-store target="_blank" rel="noopener">Buy on eBay</a></p>
+<p><a class="btn btn-amazon" href="${AMAZON_HREF}" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="${EBAY_HREF}" data-ebay-store target="_blank" rel="noopener">Buy on eBay</a></p>
 <p>If you have a question about a previous order, email ${mail('{email}')}.</p>
 </div>`,
 }));
