@@ -17,7 +17,8 @@ h1, h2, h3 { line-height: 1.25; }
 .topbar { background: var(--ink); color: #fff; text-align: center; font-size: .85rem; padding: .35rem; }
 .site-header { max-width: 1100px; margin: 0 auto; padding: .75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .site-header .nav { margin-left: auto; }
-.header-amazon { margin: 0; white-space: nowrap; }
+.header-buy { display: flex; flex-wrap: wrap; gap: .5rem; }
+.header-buy .btn { margin: 0; white-space: nowrap; }
 .logo img { max-height: 70px; width: auto; }
 .nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 .nav a { text-decoration: none; font-weight: 600; color: var(--ink); }
@@ -118,7 +119,8 @@ h1, h2, h3 { line-height: 1.25; }
   main { padding-top: 1rem; }
   .site-header { gap: .6rem; }
   .logo img { max-height: 48px; }
-  .header-amazon { margin-left: auto; padding: .55rem .9rem; font-size: .95rem; }
+  .header-buy { margin-left: auto; gap: .4rem; }
+  .header-buy .btn { padding: .5rem .7rem; font-size: .9rem; }
   .site-header .nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
   .nav a { padding: .35rem 0; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
