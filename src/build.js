@@ -63,6 +63,7 @@ ${body}
   <p><strong>Lathe Tools UK</strong> &middot; Sharpening jigs for woodturners, made in the UK</p>
   <p class="stores" data-stores></p>
   <p>Email: ${mail('{email}')} &middot; Free UK mainland delivery</p>
+  <p class="cookie-note">Cookies: we only use Google Analytics (visitor counts and which buttons are clicked), and only if you accept. No advertising cookies. <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button></p>
 </footer>
 <script src="/assets/links.js"></script>
 <script src="/assets/site.js"></script>
