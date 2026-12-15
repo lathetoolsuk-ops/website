@@ -120,7 +120,7 @@ function card(p) {
   <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
   ${(reviews[p.slug] || []).length ? `<p class="rating">★★★★★ <span>(${reviews[p.slug].length})</span></p>` : ''}
   <p class="price">£${p.price}${p.inStock ? '' : ' <span class="stock out">Out of stock</span>'}</p>
-  <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a><a class="btn btn-small btn-amazon" href="${AMAZON_HREF}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-small btn-ebay" href="${EBAY_HREF}" data-ebay-store="${p.slug}" target="_blank" rel="noopener">Buy on eBay</a></p>
+  <p class="card-btns"><a class="btn btn-small" href="${productUrl(p)}">View details</a></p>
 </article>`;
 }
 
