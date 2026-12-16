@@ -33,7 +33,7 @@ window.BUY_LINKS = {
   },
   'gouge-chisel-sharpening-jig': {
     amazon: 'https://www.amazon.co.uk/dp/B0714QHBVJ',
-    ebay: '',   // TODO
+    ebay: 'https://www.ebay.co.uk/itm/224395737369',
   },
   'bench-grinder-tool-rest': {
     // The old product photo is named B073VMR3MD, which looks like an Amazon
