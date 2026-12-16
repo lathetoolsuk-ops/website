@@ -288,7 +288,6 @@ ${byPrice.map((p, i) => galleryItem(p, i)).join('\n')}
 </div>
 <section class="reviews">
   <h2>What our customers say</h2>
-  <p class="rating"><span class="star-icons" aria-hidden="true">★★★★★</span> <span>Every review on our website is 5 stars</span></p>
   <div class="review-list">${SHOP_REVIEWS.map(([slug, i]) => reviewHtml(reviews[slug][i], products.find((x) => x.slug === slug))).join('\n')}</div>
   <p class="more-reviews"><strong>There are many more reviews on Amazon and eBay.</strong> Click the buttons below to read them.</p>
   <p><a class="btn btn-amazon" href="${AMAZON_HREF}" data-amazon-store target="_blank" rel="noopener">Read more reviews on Amazon</a><a class="btn btn-ebay" href="${EBAY_HREF}" data-ebay-store target="_blank" rel="noopener">Read more reviews on eBay</a></p>
