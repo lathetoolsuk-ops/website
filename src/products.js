@@ -103,7 +103,7 @@ module.exports = [
       'Slide the bar out of the gouge jig base, insert it into the skew jig head and lock it, then put the bar back into the base. You can now sharpen skew chisels with the same setup.',
     ],
     specs: [],
-    related: ['gouge-chisel-sharpening-jig', 'full-set-of-sharpening-jigs', 'gouge-chisel-sharpening-jigs-bench-grinder-tool-rest-package'],
+    related: ['gouge-chisel-sharpening-jig', 'bench-grinder-tool-rest'],
     images: ['2022/12/SK.jpg', '2022/12/20230211_123306-scaled.jpg', '2022/12/20230211_123320-scaled.jpg', '2022/12/20230211_123241-scaled.jpg'],
     rating: { value: '5.00', count: 1 },
   },
