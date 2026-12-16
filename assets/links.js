@@ -44,7 +44,7 @@ window.BUY_LINKS = {
     ebay: 'https://www.ebay.co.uk/itm/224382443188',
   },
   'extra-base-clamp': {
-    amazon: '', // TODO
+    amazon: 'https://www.amazon.co.uk/dp/B082BB5MX7',
     ebay: 'https://www.ebay.co.uk/itm/224014229706',
   },
 };
