@@ -41,7 +41,7 @@ window.BUY_LINKS = {
   },
   'skew-chisel-sharpening-jig-attachment': {
     amazon: '', // TODO
-    ebay: '',   // TODO
+    ebay: 'https://www.ebay.co.uk/itm/224382443188',
   },
   'extra-base-clamp': {
     amazon: '', // TODO
