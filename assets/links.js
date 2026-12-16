@@ -25,7 +25,7 @@ window.STORE_LINKS = {
 window.BUY_LINKS = {
   'full-set-of-sharpening-jigs': {
     amazon: '', // TODO
-    ebay: '',   // TODO
+    ebay: 'https://www.ebay.co.uk/itm/224457375336',
   },
   'gouge-chisel-sharpening-jigs-bench-grinder-tool-rest-package': {
     amazon: '', // TODO
