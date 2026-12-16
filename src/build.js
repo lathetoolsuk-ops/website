@@ -105,6 +105,7 @@ ${description ? `<meta name="twitter:description" content="${esc(description)}">
 <link rel="stylesheet" href="${asset('assets/style.css')}">
 ${(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>\n`).join('')}</head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div class="topbar">Free UK mainland delivery</div>
 <header class="site-header">
   <a class="logo" href="/"><img src="/wp-content/uploads/2023/10/Lathe-Tools-UK-4-1.png" alt="Lathe Tools UK home" width="1882" height="630"></a>
@@ -116,13 +117,13 @@ ${(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((j) => `<script 
   </nav>
   <div class="header-buy"><a class="btn btn-amazon" href="${AMAZON_HREF}" data-amazon-store target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="${EBAY_HREF}" data-ebay-store target="_blank" rel="noopener">Buy on eBay</a></div>
 </header>
-<main>
+<main id="main">
 ${body}
 </main>
 <footer class="site-footer">
   <p><strong>Lathe Tools UK</strong> &middot; Sharpening jigs for woodturners, made in the UK</p>
   <nav class="footer-links" aria-label="Products">${products.map((p) => `<a href="${productUrl(p)}">${esc(p.name)}</a>`).join(' ')}</nav>
-  <p class="footer-links"><a href="/">Home</a> <a href="/shop/">Shop</a> <a href="/about-us/">About us</a> <a href="/contact-us/">Contact us</a></p>
+  <p class="footer-links"><a href="/">Home</a> <a href="/shop/">Shop</a> <a href="/about-us/">About us</a> <a href="/contact-us/">Contact us</a> <a href="/privacy-policy/">Privacy policy</a></p>
   <p class="stores" data-stores></p>
   <p>Email: ${mail('{email}')} &middot; Free UK mainland delivery</p>
   <p class="cookie-note">Cookies: we only use Google Analytics (visitor counts and which buttons are clicked), and only if you accept. No advertising cookies. <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button></p>
@@ -158,7 +159,7 @@ function buyBox(p) {
 <p><a class="btn btn-amazon" href="${AMAZON_HREF}" data-amazon-store="${p.slug}" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn btn-ebay" href="${EBAY_HREF}" data-ebay-store="${p.slug}" target="_blank" rel="noopener">Buy on eBay</a> ${mail('Email us about availability', { subject: p.name, cls: 'btn btn-alt' })}</p></div>`;
   }
   return `<div class="buy" data-buy="${p.slug}">
-  <p class="fallback">${mail('Email us to order', { subject: 'Order: ' + p.name, cls: 'btn btn-alt' })}</p>
+  <p class="fallback small">Questions? ${mail('Email us', { subject: 'Question: ' + p.name })}</p>
 </div>`;
 }
 
@@ -298,16 +299,19 @@ for (const p of products) {
     jsonld: [productSchema(p, offer), breadcrumbs([['Home', '/'], ['Shop', '/shop/'], [p.name, productUrl(p)]])],
     body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop/">Shop</a> / ${esc(p.name)}</nav>
 <div class="product">
-  <div class="gallery">
-    ${img(p.images[0], altFor(p, p.images[0]), { cls: 'main', lazy: false, sizes: '(max-width: 760px) 100vw, 560px' })}
-    ${p.images.length > 1 ? `<div class="thumbs">${p.images.map((i) => `<button type="button" class="thumb" aria-label="Show photo: ${esc(altFor(p, i))}">${img(i, altFor(p, i), { sizes: '80px', extra: ` data-full="${i}"` })}</button>`).join('')}</div>` : ''}
-  </div>
   <div class="details">
     <h1>${esc(p.name)}</h1>
-    ${(reviews[p.slug] || []).length ? `<p class="rating"><span class="star-icons" aria-hidden="true">★★★★★</span> <span>Rated 5 out of 5 by ${reviews[p.slug].length} customer${reviews[p.slug].length > 1 ? 's' : ''}</span></p>` : ''}
+    ${(reviews[p.slug] || []).length ? `<p class="rating"><a href="#reviews"><span class="star-icons" aria-hidden="true">★★★★★</span> <span>Rated 5 out of 5 by ${reviews[p.slug].length} customer${reviews[p.slug].length > 1 ? 's' : ''}</span></a></p>` : ''}
     <p class="price big">£${p.price}</p>
+    <p class="price-note small">Prices on Amazon and eBay can change; the price shown there applies.</p>
     <p class="lead">${esc(p.short)}</p>
     ${buyBox(p)}
+  </div>
+  <div class="gallery">
+    <button type="button" class="zoom" aria-label="Enlarge photo">${img(p.images[0], altFor(p, p.images[0]), { cls: 'main', lazy: false, sizes: '(max-width: 760px) 100vw, 560px', extra: ` data-full="${p.images[0]}"` })}<span class="zoom-hint" aria-hidden="true">Enlarge photo</span></button>
+    ${p.images.length > 1 ? `<div class="thumbs">${p.images.map((i) => `<button type="button" class="thumb" aria-label="Show photo: ${esc(altFor(p, i))}">${img(i, altFor(p, i), { sizes: '80px', extra: ` data-full="${i}"` })}</button>`).join('')}</div>` : ''}
+  </div>
+  <div class="details-more">
     <p class="small">Free UK mainland delivery.${p.sku ? ` SKU: ${esc(p.sku)}.` : ''} Category: <a href="${catUrl(p)}">${esc(p.category.name)}</a></p>
   </div>
 </div>
@@ -316,13 +320,13 @@ for (const p of products) {
   ${((done) => p.description.map((d) => `<p>${linkify(esc(d), p, done)}</p>`).join('\n  '))(new Set([p.slug]))}
   ${p.specs.length ? `<h2>Specifications</h2>\n  <table class="specs">${p.specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>` : ''}
 </section>
-${(reviews[p.slug] || []).length ? `<section class="reviews">
+${(reviews[p.slug] || []).length ? `<section class="reviews" id="reviews">
   <h2>Customer reviews (${reviews[p.slug].length})</h2>
   <div class="review-list">${reviews[p.slug].map((r) => reviewHtml(r)).join('\n')}</div>
   <p class="small">Reviews from customers who bought directly from our old website. See more reviews on <a href="${AMAZON_HREF}" data-amazon-store target="_blank" rel="noopener">our Amazon store</a>.</p>
 </section>` : ''}
-<section class="write-review" id="write-review">
-  <h2>Write a review</h2>
+<details class="write-review" id="write-review">
+  <summary><h2>Write a review</h2></summary>
   <p>Bought this from us? We'd love to hear how you got on. Reviews are checked before they appear on the site.</p>
   <form class="review-form" data-review-form>
     <input type="hidden" name="product" value="${esc(p.name)}">
@@ -339,8 +343,8 @@ ${(reviews[p.slug] || []).length ? `<section class="reviews">
     <button class="btn" type="submit">Send review</button>
     <p class="form-error" role="alert" hidden>Sorry, your review couldn't be sent just now. Please try again in a moment, or ${mail('email it to us', { subject: 'Review: ' + p.name })}.</p>
   </form>
-  <div class="form-thanks" hidden><h3>Thank you for your review!</h3><p>We'll publish it on this page after checking it.</p></div>
-</section>
+  <div class="form-thanks" hidden><p class="thanks-title"><strong>Thank you for your review!</strong></p><p>We'll publish it on this page after checking it.</p></div>
+</details>
 <section>
   <h2>You might also need</h2>
   ${grid((p.related || []).map(bySlug).filter(Boolean))}
@@ -417,6 +421,30 @@ write('/contact-us/', layout({
 </div>`,
 }));
 
+// ---------- Privacy policy ----------
+write('/privacy-policy/', layout({
+  url: '/privacy-policy/',
+  title: 'Privacy Policy | Lathe Tools UK',
+  description: 'How Lathe Tools UK uses cookies, Google Analytics, review submissions and emails, and your rights over your personal data.',
+  jsonld: breadcrumbs([['Home', '/'], ['Privacy policy', '/privacy-policy/']]),
+  body: `<div class="prose">
+<h1>Privacy policy</h1>
+<p>This page explains what personal information this website collects, why, and what you can ask us to do with it. Lathe Tools UK is a small UK business; you can reach us at ${mail('{email}', { subject: 'Privacy question' })}.</p>
+<h2>Buying our products</h2>
+<p>We don't sell through this website and it has no checkout or customer accounts. When you buy from us on Amazon or eBay, your order and payment details are handled by them under their own privacy policies. We receive what we need to post your order to you.</p>
+<h2>Cookies and Google Analytics</h2>
+<p>If you click "Accept" on our cookie banner, we use Google Analytics to count visits and see which pages and buttons are used (for example, how many people click "Buy on Amazon"). This sets cookies whose names start with <code>_ga</code>. Google processes this data for us. We don't use advertising cookies and we don't sell data.</p>
+<p>If you click "Decline", Google Analytics is not loaded. Your choice is saved in your browser so we don't ask again. You can change it at any time with the "Cookie settings" link at the bottom of every page.</p>
+<h2>Reviews you send us</h2>
+<p>When you use the "Write a review" form, your name, star rating and review are sent to us through Formspree, a form service, and arrive in our email. We read every review before publishing it. If we publish it, your name (as you typed it), the date and your review appear on the product page. Ask us at any time and we'll remove it.</p>
+<h2>Emails</h2>
+<p>If you email us, we use your email address and message only to reply to you and help with your order or question. We keep emails only as long as we need them.</p>
+<h2>Your rights</h2>
+<p>Under UK data protection law you can ask to see the personal data we hold about you, ask us to correct or delete it, or object to how we use it. Email us and we'll respond within one month. If you're unhappy with how we've handled your data, you can complain to the Information Commissioner's Office (ico.org.uk).</p>
+<p class="small">Last updated ${fmtDate('2026-12-16')}.</p>
+</div>`,
+}));
+
 // ---------- Old WooCommerce pages (kept so links and the sitemap still work) ----------
 const moved = (url, title) => write(url, layout({
   url,
@@ -444,7 +472,7 @@ const urlset = (urls) => `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(u)}</lastmod>${(IMAGES[u] || []).map((i) => `<image:image><image:loc>${SITE}${i}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `;
-const SITEMAPS = { 'page-sitemap.xml': ['/', '/contact-us/', '/about-us/', '/shop/'], 'product-sitemap.xml': ['/shop/', ...products.map(productUrl)], 'product_cat-sitemap.xml': products.map(catUrl) };
+const SITEMAPS = { 'page-sitemap.xml': ['/', '/contact-us/', '/about-us/', '/shop/', '/privacy-policy/'], 'product-sitemap.xml': ['/shop/', ...products.map(productUrl)], 'product_cat-sitemap.xml': products.map(catUrl) };
 const newest = (urls) => urls.map(lastmod).sort().pop();
 fs.writeFileSync(path.join(ROOT, 'page-sitemap.xml'), urlset(SITEMAPS['page-sitemap.xml']));
 fs.writeFileSync(path.join(ROOT, 'product-sitemap.xml'), urlset(SITEMAPS['product-sitemap.xml']));
