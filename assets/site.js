@@ -124,8 +124,9 @@
     banner.className = 'cookie-banner';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Cookie choice');
-    banner.innerHTML = '<p>We use Google Analytics cookies to see how many people visit and which products they look at. ' +
-      'Nothing is used for advertising. Is that OK?</p>' +
+    var priv = document.querySelector('a[href$="privacy-policy/"]');
+    banner.innerHTML = '<p>Can we use Google Analytics cookies to count visits? No advertising. ' +
+      (priv ? '<a href="' + priv.getAttribute('href') + '">Privacy policy</a>' : '') + '</p>' +
       '<p class="cookie-btns"><button type="button" class="btn btn-small" data-consent="accepted">Accept</button>' +
       '<button type="button" class="btn btn-small btn-alt" data-consent="declined">Decline</button></p>';
     banner.addEventListener('click', function (e) {
@@ -176,12 +177,45 @@
 
   // Product photo gallery
   var main = document.querySelector('.gallery .main');
-  document.querySelectorAll('.gallery .thumb').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var t = b.querySelector('img');
-      if (t.srcset) { main.srcset = t.srcset; main.sizes = '(max-width: 760px) 100vw, 560px'; } else main.removeAttribute('srcset');
-      main.src = t.getAttribute('data-full') || t.src;
-      main.alt = t.alt;
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.gallery .thumb'));
+  var current = 0;
+  function show(n) {
+    var t = thumbs[n] && thumbs[n].querySelector('img');
+    if (!t) return;
+    current = n;
+    if (t.srcset) { main.srcset = t.srcset; main.sizes = '(max-width: 760px) 100vw, 560px'; } else main.removeAttribute('srcset');
+    main.src = t.getAttribute('data-full') || t.src;
+    main.setAttribute('data-full', t.getAttribute('data-full') || t.src);
+    main.alt = t.alt;
+    thumbs.forEach(function (b, i) { b.setAttribute('aria-current', i === n ? 'true' : 'false'); });
+  }
+  thumbs.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+
+  // Tap the main photo to see it full size
+  var zoom = document.querySelector('.gallery .zoom');
+  if (zoom && main && window.HTMLDialogElement) {
+    var box = document.createElement('dialog');
+    box.className = 'lightbox';
+    box.innerHTML = '<img alt=""><p class="lb-caption"></p>' +
+      '<div class="lb-btns">' + (thumbs.length > 1 ? '<button type="button" class="btn btn-small" data-lb="-1">&larr; Previous</button><button type="button" class="btn btn-small" data-lb="1">Next &rarr;</button>' : '') +
+      '<button type="button" class="btn btn-small btn-alt" data-lb="close">Close</button></div>';
+    document.body.appendChild(box);
+    var big = box.querySelector('img'), cap = box.querySelector('.lb-caption');
+    var fill = function () { big.src = main.getAttribute('data-full') || main.src; big.alt = main.alt; cap.textContent = main.alt; };
+    zoom.addEventListener('click', function () { fill(); box.showModal(); });
+    box.addEventListener('click', function (e) {
+      var a = e.target.getAttribute && e.target.getAttribute('data-lb');
+      if (a === 'close' || e.target === box) box.close();
+      else if (a) { show((current + Number(a) + thumbs.length) % thumbs.length); fill(); }
     });
-  });
+    box.addEventListener('keydown', function (e) {
+      if (thumbs.length < 2) return;
+      if (e.key === 'ArrowRight') { show((current + 1) % thumbs.length); fill(); }
+      if (e.key === 'ArrowLeft') { show((current - 1 + thumbs.length) % thumbs.length); fill(); }
+    });
+  }
+
+  // Open the review form when someone follows a link to #write-review
+  var rv = document.getElementById('write-review');
+  if (rv && location.hash === '#write-review') rv.open = true;
 })();
