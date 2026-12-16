@@ -354,10 +354,10 @@ ${(reviews[p.slug] || []).length ? `<section class="reviews" id="reviews">
   </form>
   <div class="form-thanks" hidden><p class="thanks-title"><strong>Thank you for your review!</strong></p><p>We'll publish it on this page after checking it.</p></div>
 </details>
-<section>
+${(p.related || []).length ? `<section>
   <h2>You might also need</h2>
-  ${grid((p.related || []).map(bySlug).filter(Boolean))}
-</section>`,
+  ${grid(p.related.map(bySlug).filter(Boolean))}
+</section>` : ''}`,
   }));
 
   write(catUrl(p), layout({
@@ -373,10 +373,10 @@ ${(reviews[p.slug] || []).length ? `<section class="reviews" id="reviews">
 ${p.category.intro ? `<p class="prose">${esc(p.category.intro)}</p>` : ''}
 <h2 class="visually-hidden">Products</h2>
 ${grid([p])}
-<section>
+${(p.related || []).length ? `<section>
   <h2>Other sharpening jigs and accessories</h2>
-  ${grid((p.related || []).map(bySlug).filter(Boolean))}
-</section>`,
+  ${grid(p.related.map(bySlug).filter(Boolean))}
+</section>` : ''}`,
   }));
 }
 

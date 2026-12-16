@@ -21,7 +21,7 @@ module.exports = [
       'Setup instructions and a link to our YouTube tutorial are included. Chisels and grinders are NOT included.',
     ],
     specs: [['Weight', '4 kg'], ['Dimensions', '60 x 15 x 10 cm']],
-    related: ['gouge-chisel-sharpening-jigs-bench-grinder-tool-rest-package', 'gouge-chisel-sharpening-jig', 'skew-chisel-sharpening-jig-attachment'],
+    related: [], // the full set already includes everything
     images: ['2022/12/FS.jpg', '2022/12/20230211_124118-Copy-scaled.jpg', '2022/12/20230211_124819-scaled.jpg', '2022/12/3-scaled.jpg', '2022/12/4-scaled.jpg', '2022/12/20230211_125320-scaled.jpg', '2022/12/20230211_125345-scaled.jpg', '2022/12/20230211_130137-scaled.jpg', '2022/12/20230211_123306-scaled.jpg', '2022/12/20230211_123320-scaled.jpg', '2022/12/20230211_123241-scaled.jpg', '2022/12/20230211_123252-scaled.jpg'],
     rating: { value: '5.00', count: 3 },
   },
