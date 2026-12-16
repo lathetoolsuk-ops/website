@@ -67,10 +67,6 @@ function img(src, alt, { sizes = '100vw', lazy = true, cls = '', extra = '' } = 
 }
 const altFor = (p, src) => ALT[path.basename(src)] || p.name;
 
-// Delivery wording (Darren, 2026-12-16). Used on product pages, the about page and the footer.
-const DELIVERY_SHORT = 'Free delivery to UK mainland addresses';
-const DELIVERY_FULL = 'Free delivery to UK mainland addresses; some remote areas may carry a surcharge. Please allow 3 to 5 working days from your order, unless Amazon shows a different delivery date. Delivery outside the UK is charged by location and takes longer.';
-
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // A link that site.js turns into a mailto: link. Without JS it goes to the contact page.
@@ -110,7 +106,7 @@ ${description ? `<meta name="twitter:description" content="${esc(description)}">
 ${(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>\n`).join('')}</head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<div class="topbar">${DELIVERY_SHORT} &middot; usually 3 to 5 working days</div>
+<div class="topbar">Free UK mainland delivery</div>
 <header class="site-header">
   <a class="logo" href="/"><img src="/wp-content/uploads/2023/10/Lathe-Tools-UK-4-1.png" alt="Lathe Tools UK home" width="1882" height="630"></a>
   <nav class="nav" aria-label="Main">
@@ -130,7 +126,7 @@ ${body}
   <p class="footer-links"><a href="/">Home</a> <a href="/shop/">Shop</a> <a href="/about-us/">About us</a> <a href="/contact-us/">Contact us</a> <a href="/privacy-policy/">Privacy policy</a></p>
   <p class="stores" data-stores></p>
   <p>Email: ${mail('{email}')}</p>
-  <p>${DELIVERY_SHORT}, usually 3 to 5 working days. <a href="/about-us/#delivery">Delivery details</a></p>
+  <p>Free UK mainland delivery &middot; <a href="/about-us/#delivery">Delivery details</a></p>
   <p class="cookie-note">Cookies: we only use Google Analytics (visitor counts and which buttons are clicked), and only if you accept. No advertising cookies. <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button></p>
 </footer>
 <script src="${asset('assets/links.js')}" defer></script>
@@ -325,8 +321,7 @@ for (const p of products) {
     ${p.images.length > 1 ? `<div class="thumbs">${p.images.map((i) => `<button type="button" class="thumb" aria-label="Show photo: ${esc(altFor(p, i))}">${img(i, altFor(p, i), { sizes: '80px', extra: ` data-full="${i}"` })}</button>`).join('')}</div>` : ''}
   </div>
   <div class="details-more">
-    <p class="small">${esc(DELIVERY_FULL)}</p>
-    <p class="small">${p.sku ? `SKU: ${esc(p.sku)}. ` : ''}Category: <a href="${catUrl(p)}">${esc(p.category.name)}</a></p>
+    <p class="small">Free UK mainland delivery (<a href="/about-us/#delivery">delivery details</a>).${p.sku ? ` SKU: ${esc(p.sku)}.` : ''} Category: <a href="${catUrl(p)}">${esc(p.category.name)}</a></p>
   </div>
 </div>
 <section class="prose">
