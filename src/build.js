@@ -125,7 +125,8 @@ ${body}
   <nav class="footer-links" aria-label="Products">${products.map((p) => `<a href="${productUrl(p)}">${esc(p.name)}</a>`).join(' ')}</nav>
   <p class="footer-links"><a href="/">Home</a> <a href="/shop/">Shop</a> <a href="/about-us/">About us</a> <a href="/contact-us/">Contact us</a> <a href="/privacy-policy/">Privacy policy</a></p>
   <p class="stores" data-stores></p>
-  <p>Email: ${mail('{email}')} &middot; Free UK mainland delivery</p>
+  <p>Email: ${mail('{email}')}</p>
+  <p>Free UK mainland delivery &middot; <a href="/about-us/#delivery">Delivery details</a></p>
   <p class="cookie-note">Cookies: we only use Google Analytics (visitor counts and which buttons are clicked), and only if you accept. No advertising cookies. <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button></p>
 </footer>
 <script src="${asset('assets/links.js')}" defer></script>
@@ -187,8 +188,16 @@ function productSchema(p, offer) {
   };
 }
 const weightKg = (p) => { const w = (p.specs.find(([k]) => k === 'Weight') || [])[1]; return w ? parseFloat(w) : 0; };
-// Free UK mainland delivery (the only delivery fact we have; no times or returns policy invented).
-const SHIPPING = { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'GBP' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'GB' } };
+// Free delivery within the UK, 3 to 5 working days from order (0-1 day handling + 3-4 days transit).
+// Only the UK is listed: delivery outside the UK is charged by location, so no price is claimed for it.
+const SHIPPING = {
+  '@type': 'OfferShippingDetails',
+  shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'GBP' },
+  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'GB' },
+  deliveryTime: { '@type': 'ShippingDeliveryTime',
+    handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+    transitTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 4, unitCode: 'DAY' } },
+};
 const breadcrumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) });
 
 function galleryItem(p, i) {
@@ -273,7 +282,7 @@ write('/shop/', layout({
   jsonld: [breadcrumbs([['Home', '/'], ['Shop', '/shop/']]), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byPrice.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + productUrl(p), name: p.name })) }],
   body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Shop</nav>
 <h1>Woodturning sharpening jigs and tool rests</h1>
-<p>Steel sharpening jigs for woodturners, designed and made in the UK. Choose a product for full details and photos, or buy straight from our Amazon store.</p>
+<p>Steel sharpening jigs for woodturners, designed and made in the UK. Choose a product for full details and photos, or buy straight from Amazon or eBay.</p>
 <div class="gallery-grid">
 ${byPrice.map((p, i) => galleryItem(p, i)).join('\n')}
 </div>
@@ -312,7 +321,7 @@ for (const p of products) {
     ${p.images.length > 1 ? `<div class="thumbs">${p.images.map((i) => `<button type="button" class="thumb" aria-label="Show photo: ${esc(altFor(p, i))}">${img(i, altFor(p, i), { sizes: '80px', extra: ` data-full="${i}"` })}</button>`).join('')}</div>` : ''}
   </div>
   <div class="details-more">
-    <p class="small">Free UK mainland delivery.${p.sku ? ` SKU: ${esc(p.sku)}.` : ''} Category: <a href="${catUrl(p)}">${esc(p.category.name)}</a></p>
+    <p class="small">Free UK mainland delivery (<a href="/about-us/#delivery">delivery details</a>).${p.sku ? ` SKU: ${esc(p.sku)}.` : ''} Category: <a href="${catUrl(p)}">${esc(p.category.name)}</a></p>
   </div>
 </div>
 <section class="prose">
@@ -323,7 +332,7 @@ for (const p of products) {
 ${(reviews[p.slug] || []).length ? `<section class="reviews" id="reviews">
   <h2>Customer reviews (${reviews[p.slug].length})</h2>
   <div class="review-list">${reviews[p.slug].map((r) => reviewHtml(r)).join('\n')}</div>
-  <p class="small">Reviews from customers who bought directly from our old website. See more reviews on <a href="${AMAZON_HREF}" data-amazon-store target="_blank" rel="noopener">our Amazon store</a>.</p>
+  <p class="small">Reviews from customers who bought directly from our old website. See more reviews on <a href="${AMAZON_HREF}" data-amazon-store target="_blank" rel="noopener">our Amazon store</a> and <a href="${EBAY_HREF}" data-ebay-store target="_blank" rel="noopener">our eBay shop</a>.</p>
 </section>` : ''}
 <details class="write-review" id="write-review">
   <summary><h2>Write a review</h2></summary>
@@ -397,12 +406,14 @@ write('/about-us/', layout({
 <h1>About us</h1>
 <p>Lathe Tools UK is a small UK company selling sharpening tools for woodturners at an affordable price.</p>
 <p>Our sharpening jigs were designed by a retired engineer who is also a keen woodturner. They are made from high quality steel and will give you the Ellsworth (fingernail) grind on your bowl gouges, and sharp edges on all your other woodturning tools.</p>
-<p>We have sold thousands of jigs and have had great feedback from our customers.</p>
+<p>We have sold thousands of jigs and have had great feedback from our customers. Give them a try: we're confident you won't be disappointed!</p>
 <h2>Where to buy</h2>
-<p>You can buy our products through our Amazon store. See them all in our <a href="/shop/">shop</a>.</p>
+<p>You can buy our products through our Amazon store or our eBay shop. See them all in our <a href="/shop/">shop</a>, where each product has its own Buy on Amazon and Buy on eBay buttons.</p>
 <p class="stores" data-stores></p>
-<h2>Free UK mainland delivery</h2>
-<p>Delivery is free to UK mainland addresses. Remote areas and other countries may take longer.</p>
+<h2 id="delivery">Delivery</h2>
+<p>Delivery is free to UK mainland addresses. Some remote areas may carry a surcharge.</p>
+<p>Please allow 3 to 5 working days from your order for delivery, unless Amazon shows a different delivery date.</p>
+<p>Delivery outside the UK is charged depending on the location and will take longer.</p>
 <p>Any questions? Email us at ${mail('{email}')}.</p>
 </div>`,
 }));
@@ -417,7 +428,7 @@ write('/contact-us/', layout({
 <h1>Contact us</h1>
 <p>Questions about our jigs, fitting them to your grinder, or an order? Send us an email and we'll get back to you.</p>
 <p class="contact-email">${mail('Email {email}', { subject: 'Enquiry from lathetoolsuk.com', cls: 'btn' })}</p>
-<p>If you bought through Amazon you can also message us there.</p>
+<p>If you bought through Amazon or eBay you can also message us there.</p>
 </div>`,
 }));
 
