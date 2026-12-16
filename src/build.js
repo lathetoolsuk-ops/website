@@ -411,7 +411,7 @@ write('/about-us/', layout({
 <h1>About us</h1>
 <p>Lathe Tools UK is a small UK company selling sharpening tools for woodturners at an affordable price.</p>
 <p>Our sharpening jigs were designed by a retired engineer who is also a keen woodturner. They are made from high quality steel and will give you the Ellsworth (fingernail) grind on your bowl gouges, and sharp edges on all your other woodturning tools.</p>
-<p>We have sold thousands of jigs and have had great feedback from our customers.</p>
+<p>We have sold thousands of jigs and have had great feedback from our customers. Give them a try: we're confident you won't be disappointed!</p>
 <h2>Where to buy</h2>
 <p>You can buy our products through our Amazon store or our eBay shop. See them all in our <a href="/shop/">shop</a>, where each product has its own Buy on Amazon and Buy on eBay buttons.</p>
 <p class="stores" data-stores></p>
