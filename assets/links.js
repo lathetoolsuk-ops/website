@@ -24,29 +24,27 @@ window.STORE_LINKS = {
 
 window.BUY_LINKS = {
   'full-set-of-sharpening-jigs': {
-    amazon: '', // TODO
-    ebay: '',   // TODO
+    amazon: '', // none: button goes to the Amazon store
+    ebay: 'https://www.ebay.co.uk/itm/224457375336',
   },
   'gouge-chisel-sharpening-jigs-bench-grinder-tool-rest-package': {
-    amazon: '', // TODO
-    ebay: '',   // TODO
+    amazon: '', // none: button goes to the Amazon store
+    ebay: '',   // none: button goes to the eBay shop
   },
   'gouge-chisel-sharpening-jig': {
-    amazon: '', // TODO
-    ebay: '',   // TODO
+    amazon: 'https://www.amazon.co.uk/dp/B0714QHBVJ',
+    ebay: 'https://www.ebay.co.uk/itm/224395737369',
   },
   'bench-grinder-tool-rest': {
-    // The old product photo is named B073VMR3MD, which looks like an Amazon
-    // ASIN: https://www.amazon.co.uk/dp/B073VMR3MD  (check before using)
-    amazon: '', // TODO
-    ebay: '',   // TODO
+    amazon: 'https://www.amazon.co.uk/dp/B073VMR3MD',
+    ebay: 'https://www.ebay.co.uk/itm/222535642998',
   },
   'skew-chisel-sharpening-jig-attachment': {
-    amazon: '', // TODO
-    ebay: '',   // TODO
+    amazon: '', // none: button goes to the Amazon store
+    ebay: 'https://www.ebay.co.uk/itm/224382443188',
   },
   'extra-base-clamp': {
-    amazon: '', // TODO
-    ebay: '',   // TODO
+    amazon: 'https://www.amazon.co.uk/dp/B082BB5MX7',
+    ebay: 'https://www.ebay.co.uk/itm/224014229706',
   },
 };
