@@ -36,9 +36,7 @@ window.BUY_LINKS = {
     ebay: 'https://www.ebay.co.uk/itm/224395737369',
   },
   'bench-grinder-tool-rest': {
-    // The old product photo is named B073VMR3MD, which looks like an Amazon
-    // ASIN: https://www.amazon.co.uk/dp/B073VMR3MD  (check before using)
-    amazon: '', // TODO
+    amazon: 'https://www.amazon.co.uk/dp/B073VMR3MD',
     ebay: '',   // TODO
   },
   'skew-chisel-sharpening-jig-attachment': {
