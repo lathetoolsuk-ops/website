@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lathetoolsuk.com/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://lathetoolsuk.com/cart/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://lathetoolsuk.com/checkout/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://lathetoolsuk.com/contact-us/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://lathetoolsuk.com/my-account/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://lathetoolsuk.com/about-us/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://lathetoolsuk.com/shop/</loc><lastmod>2026-12-15</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://lathetoolsuk.com/</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://lathetoolsuk.com/wp-content/uploads/2022/12/20230211_124118-Copy-1-scaled.jpg</image:loc></image:image></url>
+  <url><loc>https://lathetoolsuk.com/contact-us/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://lathetoolsuk.com/about-us/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://lathetoolsuk.com/shop/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

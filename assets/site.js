@@ -176,7 +176,12 @@
 
   // Product photo gallery
   var main = document.querySelector('.gallery .main');
-  document.querySelectorAll('.gallery .thumbs img').forEach(function (t) {
-    t.addEventListener('click', function () { main.src = t.src; });
+  document.querySelectorAll('.gallery .thumb').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.querySelector('img');
+      if (t.srcset) { main.srcset = t.srcset; main.sizes = '(max-width: 760px) 100vw, 560px'; } else main.removeAttribute('srcset');
+      main.src = t.getAttribute('data-full') || t.src;
+      main.alt = t.alt;
+    });
   });
 })();

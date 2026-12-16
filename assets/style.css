@@ -53,6 +53,7 @@ h1, h2, h3 { line-height: 1.25; }
 .card-btns .btn { margin: 0; }
 .rating { color: #d49a00; margin: .2rem 0; }
 .rating span { color: var(--muted); font-size: .9rem; }
+.rating .star-icons { color: #d49a00; font-size: 1em; }
 .price { font-weight: 700; margin: .25rem 0 .75rem; }
 .price.big { font-size: 1.8rem; margin: .5rem 0; }
 .stock.out { color: #b3261e; font-weight: 600; font-size: .9rem; }
@@ -61,7 +62,9 @@ h1, h2, h3 { line-height: 1.25; }
 .product > * { min-width: 0; }
 .gallery .main { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
 .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: .5rem; margin-top: .5rem; }
-.thumbs img { aspect-ratio: 1; object-fit: contain; background: #fff; cursor: pointer; border-radius: 4px; border: 1px solid var(--line); }
+.thumb { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; }
+.thumb:focus-visible { outline: 2px solid var(--wood); outline-offset: 2px; }
+.thumbs img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 4px; border: 1px solid var(--line); }
 .details h1 { margin-top: 0; }
 .lead { font-size: 1.1rem; }
 .buy { margin: 1rem 0; }
@@ -71,6 +74,8 @@ h1, h2, h3 { line-height: 1.25; }
 
 .site-footer { background: var(--ink); color: #eee; text-align: center; padding: 2rem 1rem; font-size: .95rem; }
 .site-footer a { color: #ffd9a8; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem; margin: .8rem auto; max-width: 900px; font-size: .9rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .reviews { margin: 2.5rem 0; }
 .review-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
@@ -130,7 +135,7 @@ h1, h2, h3 { line-height: 1.25; }
   .buy-row .btn, .buy .btn { display: block; text-align: center; margin: 0 0 .5rem; }
   .price.big { font-size: 1.5rem; }
   .thumbs { display: flex; overflow-x: auto; gap: .4rem; }
-  .thumbs img { width: 64px; flex: 0 0 64px; }
+  .thumb { width: 64px; flex: 0 0 64px; }
   .specs { width: 100%; }
   .site-footer .btn { margin: .25rem; }
   .hero, .product { grid-template-columns: 1fr; }

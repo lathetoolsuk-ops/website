@@ -1,0 +1,32 @@
+// Descriptive alt text for each product photo (used by search engines and
+// screen readers). Keyed by file name. Photos not listed fall back to the
+// product name.
+module.exports = {
+  'FS.jpg': 'Full set of woodturning sharpening jigs: gouge jig, fingernail jig, skew attachment and bench grinder tool rest',
+  'FP.jpg': 'Gouge sharpening jig with fingernail profile jig and bench grinder tool rest package',
+  'SP.jpg': 'Gouge chisel sharpening jig with fingernail profile jig and clamping base',
+  'SK.jpg': 'Skew chisel sharpening jig attachment',
+  'BC.jpg': 'Extra base clamp with clamping lever for the sharpening jigs',
+  'B073VMR3MD.jpeg': 'Bench grinder tool rest with angled steel platform and base clamp',
+  '1-scaled.jpg': 'Close-up of a gouge held in the jig against the bench grinder wheel',
+  '3-scaled.jpg': 'Bowl gouge in the fingernail profile jig being sharpened on a bench grinder',
+  '4-scaled.jpg': 'Sharpened spindle gouge showing the even bevel from the jig',
+  '20230211_123241-scaled.jpg': 'Skew chisel sharpening jig fitted to a bench grinder in a woodturning workshop',
+  '20230211_123252-scaled.jpg': 'Skew chisel seated in the V-shaped skew sharpening jig head',
+  '20230211_123306-scaled.jpg': 'Sharpening a skew chisel on a bench grinder with the skew jig attachment',
+  '20230211_123320-scaled.jpg': 'Skew chisel bevel against the grinding wheel using the skew jig',
+  '20230211_123442-scaled.jpg': 'Roughing gouge in the gouge sharpening jig on a bench grinder',
+  '20230211_123754-scaled.jpg': 'Gouge sharpening jig bar clamped under the bench grinder wheel with a gouge in place',
+  '20230211_123828-Copy-2-scaled.jpg': 'Bowl gouge in the gouge sharpening jig with its base clamped to the grinder bench',
+  '20230211_124118-Copy-1-scaled.jpg': 'Gouge jig and bench grinder tool rest fitted either side of a bench grinder',
+  '20230211_124118-Copy-scaled.jpg': 'Gouge jig and bench grinder tool rest fitted either side of a bench grinder',
+  '20230211_124153-scaled.jpg': 'Bench grinder tool rest platform set close to the grinding wheel',
+  '20230211_124153-Copy-scaled.jpg': 'Bench grinder tool rest platform set close to the grinding wheel',
+  '20230211_124159-scaled.jpg': 'Gouge bevel touching the grinding wheel, held by the sharpening jig',
+  '20230211_124819-scaled.jpg': 'Close-up of a bowl gouge getting a fingernail grind in the jig',
+  '20230211_125320-scaled.jpg': 'Sharpening a parting tool on the bench grinder tool rest',
+  '20230211_125345-scaled.jpg': 'Sharpening a scraper flat on the bench grinder tool rest platform',
+  '20230211_130137-scaled.jpg': 'Sharpening a wide flat chisel on the tool rest platform',
+  '20230211_130445-Copy-scaled.jpg': 'Bench grinder tool rest mounted on a bench grinder in a workshop',
+  '20230211_130445-Copy-1-scaled.jpg': 'Bench grinder tool rest mounted on a bench grinder in a workshop',
+};
