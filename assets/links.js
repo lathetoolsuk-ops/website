@@ -32,7 +32,7 @@ window.BUY_LINKS = {
     ebay: '',   // TODO
   },
   'gouge-chisel-sharpening-jig': {
-    amazon: '', // TODO
+    amazon: 'https://www.amazon.co.uk/dp/B0714QHBVJ',
     ebay: '',   // TODO
   },
   'bench-grinder-tool-rest': {
