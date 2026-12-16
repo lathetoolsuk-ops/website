@@ -62,6 +62,11 @@ have the same names and list the same URLs, so Google Search Console keeps worki
 Edit `src/products.js`, then run `node src/build.js` to regenerate the pages and sitemaps.
 (Node.js only, nothing to install.)
 
+- New photos: add them under `wp-content/uploads/`, run `sh src/images.sh` (needs ImageMagick) to make
+  the smaller 480px/960px copies, and add a description for each photo to `src/alt.js`.
+- Sitemap dates are kept in `src/lastmod.json` and only change when a page's content changes. Commit it.
+- Cart, checkout and my-account pages still exist for old links but are marked noindex and left out of the sitemap.
+
 ## Hosting
 
 Any static host works (GitHub Pages, Netlify, Cloudflare Pages, or plain web hosting).
