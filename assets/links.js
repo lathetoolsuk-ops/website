@@ -37,7 +37,7 @@ window.BUY_LINKS = {
   },
   'bench-grinder-tool-rest': {
     amazon: 'https://www.amazon.co.uk/dp/B073VMR3MD',
-    ebay: '',   // TODO
+    ebay: 'https://www.ebay.co.uk/itm/222535642998',
   },
   'skew-chisel-sharpening-jig-attachment': {
     amazon: '', // TODO
