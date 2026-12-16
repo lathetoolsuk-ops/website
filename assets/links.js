@@ -29,7 +29,7 @@ window.BUY_LINKS = {
   },
   'gouge-chisel-sharpening-jigs-bench-grinder-tool-rest-package': {
     amazon: '', // none: button goes to the Amazon store
-    ebay: '',   // none: button goes to the eBay shop
+    ebay: 'https://www.ebay.co.uk/itm/224375895836',
   },
   'gouge-chisel-sharpening-jig': {
     amazon: 'https://www.amazon.co.uk/dp/B0714QHBVJ',

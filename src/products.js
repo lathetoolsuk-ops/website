@@ -30,7 +30,7 @@ module.exports = [
     title: 'Gouge Sharpening Jig & Grinder Tool Rest Package | Lathe Tools UK',
     category: { slug: 'gouge-jigs-tool-rest-package', name: 'Gouge jigs & tool rest package', title: 'Gouge Jig & Tool Rest Packages | Lathe Tools UK', meta: 'Save with our gouge sharpening jig and bench grinder tool rest package: sharpen gouges, skews, scrapers and parting tools on your bench grinder.', intro: 'Our gouge sharpening jig and bench grinder tool rest sold together, at a lower price thanks to combined shipping. Use the jig for bowl, roughing and spindle gouges (including the fingernail grind) and the tool rest for skews, scrapers and parting tools.' },
     name: 'Gouge chisel sharpening jigs & bench grinder tool rest package',
-    price: '88.99',
+    price: '89.99',
     sku: '005',
     inStock: true,
     short: 'Our gouge chisel sharpening jig and bench grinder tool rest together, at a lower price thanks to combined shipping.',
